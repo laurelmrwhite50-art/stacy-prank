@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Update</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #ff1a1a;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+  }
+  #matrix {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    opacity: 0.18;
+  }
+  #terminal {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    text-align: left;
+    color: #ffffff;
+    text-shadow: 0 0 8px #ff1a1a, 0 0 2px #ff1a1a;
+    background: rgba(20,0,0,0.55);
+    padding: 16px;
+    border: 1px solid #ff1a1a;
+    border-radius: 4px;
+  }
+  #bar-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    background: #330000;
+    border: 1px solid #ff1a1a;
+    height: 20px;
+    margin-top: 15px;
+    display: none;
+    box-shadow: 0 0 10px #ff1a1a;
+  }
+  #bar {
+    height: 100%;
+    width: 0%;
+    background: #ff1a1a;
+    box-shadow: 0 0 15px #ff1a1a;
+    transition: width 0.05s linear;
+  }
+  .reveal {
+    display: none;
+    z-index: 1;
+    position: relative;
+    margin-top: 20px;
+  }
+  .reveal img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff1a1a;
+    box-shadow: 0 0 25px #ff1a1a;
+    margin-bottom: 20px;
+  }
+  .placeholder-heart {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 3px solid #ff1a1a;
+    box-shadow: 0 0 25px #ff1a1a;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    background: #1a0000;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .reveal h1 {
+    font-size: 26px;
+    color: #ff4d4d;
+    text-shadow: 0 0 10px #ff1a1a;
+  }
+  .reveal p {
+    font-size: 15px;
+    color: #ffaaaa;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .signature {
+    margin-top: 18px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #ff6666;
+  }
+  .blink { animation: blink 1s step-start infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  #flash {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #ff1a1a;
+    display: none;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="terminal"><span id="output"></span><span class="blink">_</span></div>
+<div id="bar-container"><div id="bar"></div></div>
+
+<div class="reveal" id="revealBox">
+  <!-- To use Stacy's real photo, replace the placeholder-heart div below with:
+       <img src="YOUR_IMAGE_PATH_OR_URL_HERE" alt="Stacy"> -->
+  <div class="placeholder-heart">❤️</div>
+  <h1>I love you Stacy 💘😘❤️</h1>
+  <p>Relax — your phone is totally fine 😂<br>
+  This was just a little love prank, nothing was ever accessed or changed.</p>
+  <div class="signature">— from Laurel Mr White 💌🫶</div>
+</div>
+
+<div id="flash"></div>
+
+<script>
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const letters = "アカサタナハマヤラワ0123456789LOVE".split("");
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ff1a1a";
+  ctx.font = fontSize + "px monospace";
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix, 60);
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+const targetName = "Stacy";
+
+const lines = [
+  "> booting extraction module...",
+  "> locating target device...",
+  "> connection established",
+  "> bypassing security layer [1/3]",
+  "> bypassing security layer [2/3]",
+  "> bypassing security layer [3/3]",
+  `> target identified: ${targetName}`,
+  `> accessing ${targetName}'s photos... found 1,204 files`,
+  `> accessing ${targetName}'s contacts... found 312 entries`,
+  "> scanning heart... signal detected 💓",
+  "> decrypting secret message...",
+];
+
+const output = document.getElementById('output');
+const barContainer = document.getElementById('bar-container');
+const bar = document.getElementById('bar');
+const revealBox = document.getElementById('revealBox');
+const flash = document.getElementById('flash');
+
+let audioCtx;
+function playBeep(freq = 440, duration = 0.08) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = freq;
+    gain.gain.value = 0.05;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+let i = 0;
+
+function typeLine() {
+  if (i < lines.length) {
+    output.textContent += lines[i] + "\n";
+    playBeep(500 + Math.random() * 200);
+    i++;
+    setTimeout(typeLine, 150 + Math.random() * 100);
+  } else {
+    startBar();
+  }
+}
+
+function startBar() {
+  barContainer.style.display = 'block';
+  let w = 0;
+  const interval = setInterval(() => {
+    w += 6;
+    bar.style.width = w + "%";
+    if (w >= 100) {
+      clearInterval(interval);
+      setTimeout(finalFlash, 200);
+    }
+  }, 20);
+}
+
+function finalFlash() {
+  flash.style.display = 'block';
+  playBeep(150, 0.3);
+  setTimeout(() => {
+    flash.style.display = 'none';
+    document.getElementById('terminal').style.display = 'none';
+    barContainer.style.display = 'none';
+    revealBox.style.display = 'block';
+  }, 120);
+}
+
+setTimeout(typeLine, 300);
+</script>
+
+</body>
+</html>
